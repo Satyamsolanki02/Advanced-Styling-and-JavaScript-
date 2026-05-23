@@ -1,0 +1,414 @@
+/* ---------- RESET & VARIABLES ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(145deg, #f0f5fa 0%, #e9eef4 100%);
+  color: #1a2c3e;
+  line-height: 1.5;
+  padding: 1.5rem;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADER SECTION */
+.hero-section {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding: 1rem 0;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #134b6b, #2c9baf, #1f6392);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.hero-section p {
+  color: #2c5368;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.badge-line {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: rgba(44, 125, 160, 0.12);
+  padding: 0.3rem 1rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* 3-COLUMN GRID — RESPONSIVE LAYOUT */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+/* MODERN CARDS */
+.glass-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(2px);
+  border-radius: 2rem;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s ease;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 38px -16px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+  padding: 1.2rem 1.5rem;
+  background: #ffffffcc;
+  border-bottom: 2px solid #e2edf2;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #145c7a;
+}
+
+.card-header i {
+  font-size: 1.5rem;
+  color: #2c9baf;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+/* ========== 1. CAROUSEL STYLES ========== */
+.carousel-box {
+  position: relative;
+  width: 100%;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: #d9e2ec;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.4, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  background: #bdcbd8;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  border: none;
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 1.2rem;
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  background: #2c9baf;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.btn-prev {
+  left: 12px;
+}
+
+.btn-next {
+  right: 12px;
+}
+
+.dot-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.nav-dot {
+  width: 9px;
+  height: 9px;
+  background: #b9cfdf;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-dot.active-dot {
+  background: #2c9baf;
+  width: 26px;
+  border-radius: 12px;
+}
+
+/* ========== 2. INTERACTIVE QUIZ ========== */
+.quiz-question-text {
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 1.3rem;
+  line-height: 1.4;
+}
+
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.quiz-option-item {
+  background: #f0f5fb;
+  padding: 0.75rem 1rem;
+  border-radius: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.quiz-option-item:hover {
+  background: #e3edf5;
+  transform: scale(0.98);
+}
+
+.quiz-option-item.selected-opt {
+  background: #cfe2ef;
+  border-color: #2c9baf;
+  box-shadow: 0 2px 8px rgba(44, 155, 175, 0.2);
+}
+
+.quiz-feedback-area {
+  font-size: 0.85rem;
+  background: #eef3fc;
+  padding: 0.7rem 1rem;
+  border-radius: 2rem;
+  margin: 0.8rem 0;
+}
+
+.quiz-next-btn {
+  background: #2c9baf;
+  width: 100%;
+  border: none;
+  padding: 12px;
+  border-radius: 40px;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 0.3rem;
+}
+
+.quiz-next-btn:hover {
+  background: #1f7a8c;
+}
+
+.score-panel {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-weight: 800;
+  padding-top: 0.7rem;
+  border-top: 1px solid #dbe7f0;
+}
+
+/* ========== 3. WEATHER API SECTION ========== */
+.weather-search {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 1.3rem;
+  flex-wrap: wrap;
+}
+
+.weather-search input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 60px;
+  border: 1px solid #cde0ec;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  background: white;
+}
+
+.weather-search input:focus {
+  border-color: #2c9baf;
+  box-shadow: 0 0 0 3px rgba(44, 155, 175, 0.2);
+}
+
+.weather-search button {
+  background: #2c9baf;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 60px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.weather-search button:hover {
+  background: #1f7a8c;
+}
+
+.weather-result-card {
+  background: #eaf2f9;
+  border-radius: 1.5rem;
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.weather-icon-big {
+  font-size: 2.8rem;
+  margin-bottom: 0.2rem;
+}
+
+.weather-temp {
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin: 0.2rem 0;
+}
+
+.weather-desc {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.weather-extra {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.error-message {
+  color: #c44536;
+  font-size: 0.8rem;
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #cbdbe2;
+  border-radius: 50%;
+  border-top-color: #2c9baf;
+  animation: spin 0.6s linear infinite;
+  margin-right: 6px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== RESPONSIVE MEDIA QUERIES ========== */
+@media screen and (max-width: 950px) {
+  .dashboard-grid {
+    gap: 1.3rem;
+  }
+
+  .card-header {
+    font-size: 1.1rem;
+    padding: 1rem 1.2rem;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  body {
+    padding: 1rem;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .carousel-slide img {
+    height: 200px;
+  }
+}
+
+@media screen and (max-width: 580px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section h1 {
+    font-size: 1.7rem;
+  }
+
+  .card-content {
+    padding: 1.2rem;
+  }
+
+  .weather-search {
+    flex-direction: column;
+  }
+
+  .weather-search button {
+    padding: 10px;
+  }
+}
+
+@media screen and (min-width: 781px) and (max-width: 950px) {
+  .carousel-slide img {
+    height: 210px;
+  }
+}

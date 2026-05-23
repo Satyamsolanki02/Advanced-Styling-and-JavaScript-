@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Advanced Studio | Carousel + Quiz + Weather API</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <div class="hero-section">
+    <h1><i class="fas fa-code-branch"></i> advanced UI lab</h1>
+    <p>responsive grid · media queries · interactive quiz · live weather API</p>
+    <div class="badge-line">
+      <span class="badge"><i class="fas fa-mobile-alt"></i> mobile-first</span>
+      <span class="badge"><i class="fas fa-image"></i> carousel</span>
+      <span class="badge"><i class="fas fa-question-circle"></i> quiz engine</span>
+      <span class="badge"><i class="fas fa-cloud-sun-rain"></i> open-meteo API</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- 1️⃣ IMAGE CAROUSEL SECTION -->
+    <div class="glass-card">
+      <div class="card-header">
+        <i class="fas fa-images"></i> 
+        <span>cinematic carousel</span>
+      </div>
+      <div class="card-content">
+        <div class="carousel-box">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <button class="carousel-btn btn-prev" id="carouselPrev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn btn-next" id="carouselNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="dot-strip" id="carouselDots"></div>
+        <p style="font-size: 0.7rem; text-align: center; margin-top: 12px; color: #5a6e7c;"><i class="fas fa-arrows-alt"></i> swipe-ready · click dots or arrows</p>
+      </div>
+    </div>
+
+    <!-- 2️⃣ INTERACTIVE QUIZ (multiple questions) -->
+    <div class="glass-card">
+      <div class="card-header">
+        <i class="fas fa-brain"></i>
+        <span>Interactive Quiz Challenge</span>
+      </div>
+      <div class="card-content" id="quizDynamicZone">
+        <div class="quiz-question-text" id="quizQuestion">loading quiz...</div>
+        <div class="quiz-options-list" id="quizOptionsList"></div>
+        <div class="quiz-feedback-area" id="quizFeedbackMsg">✨ choose an answer to learn</div>
+        <button class="quiz-next-btn" id="quizNextBtn">→ next question</button>
+        <div class="score-panel" id="quizScore">Score: 0 / 0</div>
+      </div>
+    </div>
+
+    <!-- 3️⃣ WEATHER API FETCH (REAL TIME DATA) -->
+    <div class="glass-card">
+      <div class="card-header">
+        <i class="fas fa-cloud-sun"></i>
+        <span>live weather · API</span>
+      </div>
+      <div class="card-content">
+        <div class="weather-search">
+          <input type="text" id="weatherCity" placeholder="e.g., London, Tokyo, Delhi" value="Paris">
+          <button id="fetchWeatherBtn"><i class="fas fa-cloud-sun-rain"></i> get weather</button>
+        </div>
+        <div id="weatherInfoPanel" class="weather-result-card">
+          <i class="fas fa-globe weather-icon-big"></i>
+          <div class="weather-temp">-- °C</div>
+          <div class="weather-desc">search any city</div>
+          <div class="weather-extra"><span>💨 wind: -- km/h</span> <span>💧 humidity: --%</span></div>
+        </div>
+        <div id="weatherErrorMsg" class="error-message"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- External JavaScript -->
+<script src="js/script.js"></script>
+</body>
+</html>
